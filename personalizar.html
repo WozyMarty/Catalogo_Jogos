@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personalizar Seções — TelaPlay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Tela<span>Play</span></div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center;padding-right:12px">
+      <a href="/" class="btn ghost">Voltar</a>
+      <button id="login-btn" class="btn primary">Login Admin</button>
+    </div>
+  </header>
+
+  <main style="padding:20px;max-width:1000px;margin:0 auto">
+    <h1>Personalizar abas</h1>
+    <p>Marque quais jogos devem aparecer em cada aba. As alterações são globais e só podem ser salvas por um admin.</p>
+
+    <div id="notice" style="margin-bottom:12px;color:var(--muted)"></div>
+
+    <div id="games-list"></div>
+
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <button id="save-btn" class="btn primary">Salvar</button>
+      <a href="/" class="btn ghost">Cancelar</a>
+    </div>
+  </main>
+
+  <script src="personalizar.js"></script>
+</body>
+</html>

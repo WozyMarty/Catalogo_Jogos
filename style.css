@@ -1,0 +1,165 @@
+:root{
+  --bg:#071017;
+  --panel:#0f1b24;
+  --muted:#98a0a6;
+  --accent:#66ccff;
+  --card:#0d1720;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  background:linear-gradient(180deg,#071017 0%, #08121a 100%);
+  color:#e6eef6;
+}
+
+.site-header{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:16px;
+  padding:12px 20px;background:rgba(6,12,18,0.95);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.visually-hidden{position:absolute !important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+.skip-link{position:absolute;left:8px;top:8px;background:#052026;color:#cfeeff;padding:8px;border-radius:6px;z-index:40}
+.skip-link.visually-hidden{left:auto;top:auto}
+.logo{font-weight:700;font-size:18px;color:var(--accent)}
+.logo span{color:#cfeeff;font-weight:600}
+
+.search-wrap{flex:1}
+.search-wrap input{
+  width:100%;padding:10px 12px;border-radius:8px;border:none;background:#071622;color:#dbeefe;
+  outline:2px solid transparent;transition:outline .15s ease
+}
+.search-wrap input:focus{outline:2px solid rgba(102,204,255,0.14)}
+
+.header-buttons{display:flex;gap:8px}
+.header-buttons .icon{background:#0b151a;color:var(--muted);border:none;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+main{padding:20px 28px 80px}
+
+.hero{display:flex;align-items:flex-end;padding:40px;border-radius:12px;margin-bottom:28px;background:linear-gradient(90deg,#133045, #081521);min-height:260px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-10%;top:-10%;width:70%;height:130%;background:radial-gradient(circle at 20% 20%, rgba(102,204,255,0.06), transparent 15%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.hero-content{transition:opacity 500ms ease}
+
+/* Forçar textos do hero em branco para melhor contraste (exceto botões específicos abaixo) */
+#hero .hero-content,
+#hero .hero-content h1,
+#hero .hero-content p {
+  color: #ffffff !important;
+}
+
+/* Botões no hero com estilos específicos solicitados pelo usuário */
+#hero .hero-actions .btn.primary {
+  /* "Ver detalhes" — texto em preto */
+  color: #000000 !important;
+}
+
+#hero .hero-actions .btn.ghost {
+  /* "Adicionar à lista" — texto em branco e fundo igual ao background da página */
+  color: #ffffff !important;
+  background: var(--bg) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 700ms ease;opacity:0;z-index:1}
+.hero-bg.show{opacity:1}
+.hero-content{transition:opacity 500ms ease}
+.hero h1{margin:0;font-size:36px;color:#eaf6ff}
+.hero p{color:var(--muted);margin:8px 0 16px}
+.btn{padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);cursor:pointer;background:transparent;color:inherit}
+.btn.primary{background:var(--accent);color:#052026;border:none}
+.btn.ghost{background:transparent;color:var(--muted)}
+
+/* Focus styles for keyboard users */
+.icon:focus,.nav:focus,.btn:focus,.card:focus{outline:3px solid rgba(102,204,255,0.12);outline-offset:2px}
+
+/* Card image */
+.card-cover img{width:100%;height:110px;object-fit:cover;border-radius:6px;display:block}
+
+/* Skeleton placeholder */
+.skeleton{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));animation:pulse 1.1s infinite}
+.skeleton .card-cover{height:110px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:6px}
+.skeleton .card-body{height:60px;margin-top:8px}
+@keyframes pulse{0%{opacity:0.8}50%{opacity:0.55}100%{opacity:0.8}}
+
+.section{margin-bottom:28px}
+.section-header h2{margin:0 0 12px 0;font-size:20px}
+
+.carousel-wrap{position:relative}
+.carousel{display:flex;gap:12px;overflow-x:auto;padding:8px 6px;scroll-behavior:smooth}
+.carousel::-webkit-scrollbar{height:10px}
+.carousel::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.06);border-radius:8px}
+
+.card{min-width:200px;background:linear-gradient(180deg,var(--card),#071421);border-radius:8px;padding:10px;flex:0 0 200px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(2,8,16,0.6)}
+.card-cover{height:110px;border-radius:6px;background:linear-gradient(135deg,#1f2a32, #0f262f);display:flex;align-items:flex-end;padding:8px;color:#fff;font-weight:700}
+.card-title{margin:8px 0 4px;font-size:14px}
+.card-sub{font-size:12px;color:var(--muted)}
+.price{margin-top:8px;font-weight:700;color:#c8ffdf}
+
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:none;background:rgba(4,10,14,0.6);color:#cfeeff;font-size:20px;cursor:pointer}
+.nav.prev{left:-8px}
+.nav.next{right:-8px}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,10,0.6);z-index:60}
+.modal.hidden{display:none}
+.modal-inner{background:var(--panel);padding:18px;border-radius:10px;max-width:760px;width:94%;color:#eaf6ff}
+.modal-close{background:transparent;border:none;color:var(--muted);font-size:20px;float:right;cursor:pointer}
+
+/* Modal form refinements */
+.modal-inner{max-width:700px;padding:22px}
+.modal-inner h2{margin:0 0 8px;font-size:20px}
+.modal-inner form{display:flex;flex-direction:column;gap:10px}
+.modal-inner form input,
+.modal-inner form textarea{
+  width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(5,12,18,0.35);color:inherit;font-size:14px
+}
+.modal-inner form textarea{min-height:90px;resize:vertical}
+.modal-inner .btn{min-width:120px}
+.modal-inner .btn.primary{background:var(--accent);color:#052026;border:none}
+.modal-inner .btn.ghost{background:transparent;color:var(--muted)}
+.modal-inner .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+
+/* Ensure modal is centered nicely on small screens */
+@media (max-width:480px){
+  .modal-inner{width:94%;padding:16px}
+  .modal-inner h2{font-size:18px}
+}
+
+/* Sub-menu do card (Preview / Details) */
+.card-menu{
+  background: var(--panel);
+  color: #eaf6ff;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 24px rgba(2,8,16,0.6);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+.card-menu .menu-btn{
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.card-menu .menu-btn:hover{ background: rgba(102,204,255,0.06); color: #cfeeff }
+.card-menu .menu-btn.primary{ background: var(--accent); color: #052026 }
+
+@media (max-width:800px){
+  .card{min-width:160px;flex:0 0 160px}
+  .hero h1{font-size:26px}
+}
+
+@media (max-width:480px){
+  .site-header{padding:10px}
+  .logo{font-size:16px}
+  main{padding:12px}
+}

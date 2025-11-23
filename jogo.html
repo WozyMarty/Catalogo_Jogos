@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detalhes do Jogo — TelaPlay</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .detail-container { max-width:900px; margin:28px auto; padding:20px; }
+    .detail-hero { display:flex; gap:20px; align-items:flex-start; }
+    .detail-hero img { width:360px; height:200px; object-fit:cover; border-radius:8px }
+    .detail-meta h1 { margin:0; font-size:28px }
+    .detail-meta p { margin:6px 0; color:var(--muted) }
+    .detail-grid { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    .detail-card { background:var(--bg-secondary); padding:12px; border-radius:8px }
+    .back-link { display:inline-block; margin-top:12px }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Tela<span>Play</span></div>
+    <div class="header-buttons" role="navigation"><a href="/" class="icon">🏠 Voltar</a></div>
+  </header>
+
+  <main class="detail-container">
+    <div id="content">Carregando detalhes...</div>
+  </main>
+
+  <script>
+    async function fetchGame(id) {
+      const res = await fetch(`/api/jogos/${id}`);
+      if (!res.ok) throw new Error('Jogo não encontrado');
+      return await res.json();
+    }
+
+    function renderGame(game) {
+      const el = document.getElementById('content');
+      el.innerHTML = `
+        <div class="detail-hero">
+          <img src="${game.image || 'https://picsum.photos/640/360'}" alt="Capa ${game.titulo}" />
+          <div class="detail-meta">
+            <h1>${game.titulo}</h1>
+            <p><strong>Plataforma:</strong> ${game.plataforma}</p>
+            <p><strong>Ano:</strong> ${game.ano_lancamento}</p>
+            <p><strong>Desenvolvedor:</strong> ${game.desenvolvedor}</p>
+            <p style="margin-top:12px">${game.desc}</p>
+            <div style="margin-top:10px"><strong>Preço:</strong> ${game.price}</div>
+            <a class="back-link" href="/jogos.html">← Voltar ao gerenciador</a>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-card"><strong>Gênero</strong><div>${game.genre}</div></div>
+          <div class="detail-card"><strong>ID</strong><div>${game.id}</div></div>
+        </div>
+      `;
+    }
+
+    (async function init(){
+      const parts = window.location.pathname.split('/');
+      const id = parts[2] || parts[1];
+      try {
+        const game = await fetchGame(id);
+        renderGame(game);
+      } catch (err) {
+        document.getElementById('content').textContent = 'Erro ao carregar jogo: ' + err.message;
+      }
+    })();
+  </script>
+</body>
+</html>

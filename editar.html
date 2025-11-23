@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Editar Jogo — TelaPlay</title>
+	<link rel="stylesheet" href="style.css" />
+	<style>
+		.edit-container { max-width: 800px; margin: 40px auto; padding: 20px; }
+		.edit-header { display:flex; justify-content:space-between; align-items:center; }
+		form { display:flex; flex-direction:column; gap:10px; margin-top:15px }
+		input, textarea { padding:10px; border:1px solid var(--border); border-radius:6px }
+		.actions { display:flex; gap:10px; margin-top:10px }
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="logo">Tela<span>Play</span></div>
+		<div class="header-buttons">
+			<a href="jogos.html" class="icon" aria-label="Voltar">◀️ Voltar</a>
+		</div>
+	</header>
+
+	<main class="edit-container">
+		<div class="edit-header">
+			<h1>✏️ Editar Jogo</h1>
+		</div>
+
+		<div id="status" class="loading">Carregando dados do jogo...</div>
+
+		<form id="edit-form" class="hidden" aria-live="polite">
+			<input type="text" id="titulo" placeholder="Título" required />
+			<input type="text" id="plataforma" placeholder="Plataforma" required />
+			<input type="number" id="ano_lancamento" placeholder="Ano de Lançamento" required />
+			<input type="text" id="desenvolvedor" placeholder="Desenvolvedor" required />
+			<input type="text" id="genre" placeholder="Gênero" />
+			<input type="text" id="price" placeholder="Preço" />
+			<input type="text" id="image" placeholder="URL da Imagem" />
+			<textarea id="desc" placeholder="Descrição" style="min-height:120px"></textarea>
+
+			<div class="actions">
+				<button type="submit" class="btn primary">Salvar</button>
+				<a href="jogos.html" class="btn ghost">Cancelar</a>
+			</div>
+		</form>
+	</main>
+
+	<script src="editar.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciar Jogos — TelaPlay</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 15px;
+    }
+    .admin-header h1 {
+      color: var(--primary);
+      font-size: 2em;
+    }
+    .games-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .games-table th,
+    .games-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .games-table th {
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+    }
+    .games-table tr:hover {
+      background: var(--bg-hover);
+    }
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.9em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-edit {
+      background: #2196F3;
+      color: white;
+    }
+    .btn-edit:hover {
+      background: #1976D2;
+    }
+    .btn-delete {
+      background: #f0484c;
+      color: white;
+    }
+    .btn-delete:hover {
+      background: #d63639;
+    }
+    .btn-back {
+      background: var(--primary);
+      color: white;
+      padding: 10px 20px;
+    }
+    .btn-back:hover {
+      opacity: 0.9;
+    }
+    .no-games {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 1.1em;
+    }
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="skip-link visually-hidden" href="#main">Pular para o conteúdo</a>
+    <div class="logo">Tela<span>Play</span></div>
+    <div class="search-wrap"></div>
+    <div class="header-buttons" role="navigation" aria-label="Controles da conta">
+      <a href="index.html" class="icon" aria-label="Voltar">🏠 Home</a>
+      <button class="icon" aria-label="Logout" onclick="handleLogout()">🚪 Logout</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div class="admin-header">
+      <h1>📊 Gerenciador de Jogos</h1>
+      <button class="btn primary" onclick="openCreateForm()">➕ Novo Jogo</button>
+    </div>
+
+    <div id="content">
+      <div class="loading">Carregando jogos...</div>
+    </div>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button id="modal-close" class="modal-close" aria-label="Fechar">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // Estado global
+    const app = {
+      token: localStorage.getItem('authToken') || null,
+      isAdmin: false,
+      allGames: []
+    };
+
+    // Verificar autenticação
+    function checkAuth() {
+      if (!app.token) {
+        alert('Você precisa estar autenticado. Redirecionando para login...');
+        window.location.href = 'index.html';
+        return false;
+      }
+      return true;
+    }
+
+    // API Calls
+    async function apiCall(method, endpoint, body = null) {
+      const options = {
+        method,
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      };
+
+      if (app.token) {
+        options.headers['Authorization'] = `Bearer ${app.token}`;
+      }
+
+      if (body) {
+        options.body = JSON.stringify(body);
+      }
+
+      const response = await fetch(`/api${endpoint}`, options);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Erro na requisição');
+      }
+
+      return data;
+    }
+
+    async function getAllGames() {
+      try {
+        const games = await apiCall('GET', '/jogos');
+        app.allGames = games;
+        return games;
+      } catch (err) {
+        console.error('Erro ao buscar jogos:', err);
+        return [];
+      }
+    }
+
+    async function createGame(gameData) {
+      try {
+        return await apiCall('POST', '/jogos', gameData);
+      } catch (err) {
+        throw err;
+      }
+    }
+
+    async function updateGame(id, gameData) {
+      try {
+        return await apiCall('PUT', `/jogos/${id}`, gameData);
+      } catch (err) {
+        throw err;
+      }
+    }
+
+    async function deleteGame(id) {
+      try {
+        return await apiCall('DELETE', `/jogos/${id}`);
+      } catch (err) {
+        throw err;
+      }
+    }
+
+    // UI Functions
+    function renderTable(games) {
+      const content = document.getElementById('content');
+      
+      if (games.length === 0) {
+        content.innerHTML = '<div class="no-games">Nenhum jogo cadastrado. Clique no botão "Novo Jogo" para adicionar.</div>';
+        return;
+      }
+
+      let html = `
+        <table class="games-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Plataforma</th>
+              <th>Ano</th>
+              <th>Desenvolvedor</th>
+              <th>Preço</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      games.forEach(game => {
+        html += `
+          <tr>
+            <td>${game.id}</td>
+            <td>${game.titulo}</td>
+            <td>${game.plataforma}</td>
+            <td>${game.ano_lancamento}</td>
+            <td>${game.desenvolvedor}</td>
+            <td>${game.price}</td>
+            <td>
+              <div class="action-buttons">
+                <a class="btn-small btn-edit" href="editar.html?id=${game.id}" target="_blank" rel="noopener noreferrer">✏️ Editar</a>
+                <button class="btn-small btn-delete" onclick="deleteGameHandler(${game.id})">🗑️ Deletar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table>`;
+      content.innerHTML = html;
+    }
+
+    function openCreateForm() {
+      const modal = document.getElementById('modal');
+      const content = document.getElementById('modal-content');
+
+      const form = `
+        <h2>Criar Novo Jogo</h2>
+        <form id="create-form" style="display:flex;flex-direction:column;gap:10px;margin-top:15px">
+          <input type="text" id="titulo" placeholder="Título" required />
+          <input type="text" id="plataforma" placeholder="Plataforma" required />
+          <input type="number" id="ano_lancamento" placeholder="Ano de Lançamento" required />
+          <input type="text" id="desenvolvedor" placeholder="Desenvolvedor" required />
+          <input type="text" id="genre" placeholder="Gênero" />
+          <input type="text" id="price" placeholder="Preço" />
+          <input type="text" id="image" placeholder="URL da Imagem" />
+          <textarea id="desc" placeholder="Descrição" style="min-height:80px;padding:10px;"></textarea>
+          <div style="display:flex;gap:10px">
+            <button type="submit" class="btn primary">Criar Jogo</button>
+            <button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
+          </div>
+        </form>
+      `;
+
+      content.innerHTML = form;
+      modal.classList.remove('hidden');
+      document.getElementById('create-form').addEventListener('submit', submitCreateForm);
+    }
+
+    async function submitCreateForm(e) {
+      e.preventDefault();
+
+      const gameData = {
+        titulo: document.getElementById('titulo').value,
+        plataforma: document.getElementById('plataforma').value,
+        ano_lancamento: parseInt(document.getElementById('ano_lancamento').value),
+        desenvolvedor: document.getElementById('desenvolvedor').value,
+        genre: document.getElementById('genre').value || '',
+        price: document.getElementById('price').value || 'N/A',
+        image: document.getElementById('image').value || 'https://picsum.photos/640/360',
+        desc: document.getElementById('desc').value || ''
+      };
+
+      try {
+        await createGame(gameData);
+        alert('Jogo criado com sucesso!');
+        closeModal();
+        const games = await getAllGames();
+        renderTable(games);
+      } catch (err) {
+        alert('Erro ao criar jogo: ' + err.message);
+      }
+    }
+
+    function openEditForm(gameId) {
+      const game = app.allGames.find(g => g.id === gameId);
+      if (!game) return;
+
+      const modal = document.getElementById('modal');
+      const content = document.getElementById('modal-content');
+
+      const form = `
+        <h2>Editar Jogo</h2>
+        <form id="edit-form" style="display:flex;flex-direction:column;gap:10px;margin-top:15px">
+          <input type="text" id="titulo" placeholder="Título" value="${game.titulo}" required />
+          <input type="text" id="plataforma" placeholder="Plataforma" value="${game.plataforma}" required />
+          <input type="number" id="ano_lancamento" placeholder="Ano de Lançamento" value="${game.ano_lancamento}" required />
+          <input type="text" id="desenvolvedor" placeholder="Desenvolvedor" value="${game.desenvolvedor}" required />
+          <input type="text" id="genre" placeholder="Gênero" value="${game.genre}" />
+          <input type="text" id="price" placeholder="Preço" value="${game.price}" />
+          <input type="text" id="image" placeholder="URL da Imagem" value="${game.image}" />
+          <textarea id="desc" placeholder="Descrição" style="min-height:80px;padding:10px;">${game.desc}</textarea>
+          <div style="display:flex;gap:10px">
+            <button type="submit" class="btn primary">Salvar</button>
+            <button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
+          </div>
+        </form>
+      `;
+
+      content.innerHTML = form;
+      modal.classList.remove('hidden');
+      document.getElementById('edit-form').addEventListener('submit', (e) => submitEditForm(e, gameId));
+    }
+
+    async function submitEditForm(e, gameId) {
+      e.preventDefault();
+
+      const gameData = {
+        titulo: document.getElementById('titulo').value,
+        plataforma: document.getElementById('plataforma').value,
+        ano_lancamento: parseInt(document.getElementById('ano_lancamento').value),
+        desenvolvedor: document.getElementById('desenvolvedor').value,
+        genre: document.getElementById('genre').value,
+        price: document.getElementById('price').value,
+        image: document.getElementById('image').value,
+        desc: document.getElementById('desc').value
+      };
+
+      try {
+        await updateGame(gameId, gameData);
+        alert('Jogo atualizado com sucesso!');
+        closeModal();
+        const games = await getAllGames();
+        renderTable(games);
+      } catch (err) {
+        alert('Erro ao atualizar jogo: ' + err.message);
+      }
+    }
+
+    async function deleteGameHandler(id) {
+      if (!confirm('Tem certeza que deseja deletar este jogo?')) {
+        return;
+      }
+
+      try {
+        await deleteGame(id);
+        alert('Jogo deletado com sucesso!');
+        const games = await getAllGames();
+        renderTable(games);
+      } catch (err) {
+        alert('Erro ao deletar jogo: ' + err.message);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('authToken');
+      window.location.href = 'index.html';
+    }
+
+    // Inicializar
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+
+    // Verificar autenticação e carregar jogos
+    window.addEventListener('load', async () => {
+      if (!checkAuth()) return;
+      const games = await getAllGames();
+      renderTable(games);
+    });
+  </script>
+</body>
+</html>

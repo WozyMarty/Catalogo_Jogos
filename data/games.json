@@ -1,0 +1,147 @@
+{
+  "jogos": [
+    {
+      "id": 1,
+      "titulo": "Cyber Odysseyy",
+      "plataforma": "PC",
+      "ano_lancamento": 2023,
+      "desenvolvedor": "FutureStudio",
+      "genre": "Ação",
+      "price": "R$79,90",
+      "desc": "Aventura épica futurista.",
+      "image": "https://picsum.photos/seed/1/640/360"
+    },
+    {
+      "id": 2,
+      "titulo": "Forest Whisper",
+      "plataforma": "Nintendo Switch",
+      "ano_lancamento": 2022,
+      "desenvolvedor": "IndieHouse",
+      "genre": "Indie",
+      "price": "R$24,90",
+      "desc": "Relaxante e atmosférico.",
+      "image": "https://picsum.photos/seed/2/640/360"
+    },
+    {
+      "id": 3,
+      "titulo": "Rally Masters",
+      "plataforma": "PS5",
+      "ano_lancamento": 2023,
+      "desenvolvedor": "SpeedGames",
+      "genre": "Corrida",
+      "price": "R$39,90",
+      "desc": "Velocidade e drift.",
+      "image": "https://picsum.photos/seed/3/640/360"
+    },
+    {
+      "id": 4,
+      "titulo": "Spycraft VR",
+      "plataforma": "Meta Quest 3",
+      "ano_lancamento": 2024,
+      "desenvolvedor": "VRTech",
+      "genre": "Simulação",
+      "price": "R$59,90",
+      "desc": "Espionagem tática em VR.",
+      "image": "https://picsum.photos/seed/4/640/360"
+    },
+    {
+      "id": 5,
+      "titulo": "Dungeon Forge",
+      "plataforma": "Xbox Series X",
+      "ano_lancamento": 2023,
+      "desenvolvedor": "MythEngine",
+      "genre": "RPG",
+      "price": "R$49,90",
+      "desc": "Construa e lute.",
+      "image": "https://picsum.photos/seed/5/640/360"
+    },
+    {
+      "id": 6,
+      "titulo": "Neon Outrun",
+      "plataforma": "PC",
+      "ano_lancamento": 2024,
+      "desenvolvedor": "SynthWave Games",
+      "genre": "Arcade",
+      "price": "R$29,90",
+      "desc": "Corrida ao som de synthwave.",
+      "image": "https://picsum.photos/seed/6/640/360"
+    },
+    {
+      "id": 7,
+      "titulo": "Skyline Heist",
+      "plataforma": "PS5",
+      "ano_lancamento": 2023,
+      "desenvolvedor": "ActionStudio",
+      "genre": "Ação",
+      "price": "R$69,90",
+      "desc": "Roube o impossível.",
+      "image": "https://picsum.photos/seed/7/640/360"
+    },
+    {
+      "id": 8,
+      "titulo": "Crystal Tides",
+      "plataforma": "Nintendo Switch",
+      "ano_lancamento": 2022,
+      "desenvolvedor": "TacticsGames",
+      "genre": "Estratégia",
+      "price": "R$34,90",
+      "desc": "Domine as marés.",
+      "image": "https://picsum.photos/seed/8/640/360"
+    },
+    {
+      "id": 9,
+      "titulo": "Atlas Survivors",
+      "plataforma": "PC",
+      "ano_lancamento": 2023,
+      "desenvolvedor": "SurvivalLabs",
+      "genre": "Sobrevivência",
+      "price": "R$44,90",
+      "desc": "Pulse a resistência.",
+      "image": "https://picsum.photos/seed/9/640/360"
+    },
+    {
+      "id": 10,
+      "titulo": "Puzzle Garden",
+      "plataforma": "Mobile",
+      "ano_lancamento": 2021,
+      "desenvolvedor": "PuzzleWorks",
+      "genre": "Quebra-cabeça",
+      "price": "Grátis",
+      "desc": "Relaxe e resolva.",
+      "image": "https://picsum.photos/seed/10/640/360"
+    },
+    {
+      "id": 11,
+      "titulo": "Galactic Frontier",
+      "plataforma": "Xbox Series X",
+      "ano_lancamento": 2024,
+      "desenvolvedor": "CosmicGames",
+      "genre": "Sci-Fi",
+      "price": "R$89,90",
+      "desc": "Explore sistemas distantes.",
+      "image": "https://picsum.photos/seed/11/640/360"
+    },
+    {
+      "id": 12,
+      "titulo": "carlos",
+      "plataforma": "play",
+      "ano_lancamento": 2026,
+      "desenvolvedor": "carlosgames",
+      "genre": "Visual Novel",
+      "price": "9,99",
+      "desc": "",
+      "image": "https://picsum.photos/640/360"
+    },
+    {
+      "id": 13,
+      "titulo": "Mainecreft",
+      "plataforma": "PC",
+      "ano_lancamento": 2009,
+      "desenvolvedor": "Jave",
+      "genre": "Sandbox",
+      "price": "99,99",
+      "desc": "",
+      "image": "https://picsum.photos/640/360"
+    }
+  ]
+}

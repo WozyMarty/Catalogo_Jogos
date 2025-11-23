@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Jogos — TelaPlay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="skip-link visually-hidden" href="#main">Pular para o conteúdo</a>
+    <div class="logo">Tela<span>Play</span></div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Pesquisar jogos, gêneros, tags..." aria-label="Pesquisar jogos" />
+    </div>
+    <div class="header-buttons" role="navigation" aria-label="Controles da conta">
+      <button class="icon" aria-label="Conta">👤 Conta</button>
+      <a id="add-game-btn" href="jogos.html" class="icon" aria-label="Adicionar Jogo">➕ Adicionar Jogo</a>
+      <a id="customize-btn" href="personalizar.html" class="icon" aria-label="Personalizar" style="display:none">🎛️ Personalizar</a>
+      <button class="icon" aria-label="Configurações">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <h1 id="hero-title">Jogo em Destaque</h1>
+        <p id="hero-desc">Uma experiência incrível — disponível agora.</p>
+        <div class="hero-actions">
+          <button class="btn primary">Ver detalhes</button>
+          <button class="btn ghost">Adicionar à lista</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seções dinâmicas preenchidas por script.js -->
+    <section class="section" data-section="Em alta">
+      <div class="section-header"><h2>Em alta</h2></div>
+      <div class="carousel-wrap">
+        <button class="nav prev">‹</button>
+        <div class="carousel" id="carousel-em-alta"></div>
+        <button class="nav next">›</button>
+      </div>
+    </section>
+
+    <section class="section" data-section="Novidades">
+      <div class="section-header"><h2>Novidades</h2></div>
+      <div class="carousel-wrap">
+        <button class="nav prev">‹</button>
+        <div class="carousel" id="carousel-novidades"></div>
+        <button class="nav next">›</button>
+      </div>
+    </section>
+
+    <section class="section" data-section="Recomendados">
+      <div class="section-header"><h2>Recomendados</h2></div>
+      <div class="carousel-wrap">
+        <button class="nav prev">‹</button>
+        <div class="carousel" id="carousel-recomendados"></div>
+        <button class="nav next">›</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button id="modal-close" class="modal-close" aria-label="Fechar">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
